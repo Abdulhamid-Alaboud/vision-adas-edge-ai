@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/e79ced0d-ccd1-4f22-b6e0-d1a327b0f39c
 
 **VISION** is a real-time, privacy-preserving, **offline-first Edge AI driving agent** built for Android devices. Unlike cloud-dependent ADAS applications that suffer from cellular latency and dead zones, VISION runs its entire perception and warning stack inside local volatile device memory: **CameraX** capture, **YOLOv11n** inference via **ONNX Runtime**, **Bayesian HSV + edge verification**, **Google ML Kit** zero-shot OCR for speed-limit signs, **2-of-3 frame temporal consensus**, and preloaded bilingual **SoundPool** voice alerts.
 
-On a strictly held-out, unaugmented test split of **884 Arabic road images (`1,278` instances)**, the deployed `YOLOv11n-ADAS-v2` (FP32 ONNX, `10.12 MiB`) achieves **95.82% mAP@50**, **97.17% Precision**, **93.05% Recall**, and **85.62% mAP@50-95** at **34.58 ms** mean CPU inference latency (~28.9 FPS)—**10.8× faster** than transformer-based `D-FINE-N`.
+On a strictly held-out, unaugmented test split of **884 Arabic road images (`1,278` instances)**, the deployed `YOLOv11n-ADAS-v2` (FP32 ONNX, `10.12 MiB`) achieves **95.82% mAP@50**, **83.95% mAP@50-95**, **97.17% Precision**, and **93.05% Recall** at **34.58 ms** mean CPU inference latency (~28.9 FPS)—**10.8× faster** than transformer-based `D-FINE-N`.
 
 ---
 
@@ -108,9 +108,9 @@ All four candidate detectors were evaluated under identical Colab x86 CPU benchm
 | Metric | Unseen Test Score | Notes |
 | :--- | :---: | :--- |
 | **mAP@50** | **95.82%** | Strictly unaugmented, never seen during training or threshold tuning |
+| **mAP@50-95** | **83.95%** | Consistent generalization from `85.62%` Validation mAP@50-95 |
 | **Precision** | **97.17%** | Only 5 inter-class confusions across all 1,278 ground-truth boxes |
-| **Recall** | **93.05%** | Hardest classes: `speed_bump` (`76.34%`) and distant `pedestrian` (`83.64%`) |
-| **mAP@50-95** | **85.62%** | — |
+| **Recall** | **93.05%** | Hardest classes: `speed_bump` (`76.00%` R / `76.34%` mAP@50) & occluded `pedestrian` (`69.15%` R / `83.64%` mAP@50) |
 
 <p align="center">
   <img src="screenshots/training_convergence.png" alt="YOLOv11n-ADAS-v2 150-Epoch Training and Validation Convergence" width="92%"/>
