@@ -16,6 +16,14 @@
 
 ---
 
+## Live Road Demo (Offline Edge AI — Arabic & English)
+
+https://github.com/user-attachments/assets/e79ced0d-ccd1-4f22-b6e0-d1a327b0f39c
+
+> **Cross-Device Hardware Latency Note:** This road demo was recorded on a mid-range **vivo V27 5G** (`MediaTek Dimensity 7200`, Android 15) while running concurrent `2400×1080` H.264 screen recording, which adds CPU contention and thermal throttling (`~300–450 ms` end-to-end HUD latency). On a modern flagship handset (**Samsung Galaxy S23 Ultra — Snapdragon 8 Gen 2**), the identical offline end-to-end pipeline runs at **`~95 ms`** (within the `< 150 ms` real-time ADAS safety budget), while raw FP32 ONNX inference benchmarks at **`34.58 ms`** on Colab x86 CPU.
+
+---
+
 ## 1. Project Overview
 
 **VISION** is a real-time, privacy-preserving, **offline-first Edge AI driving agent** built for Android devices. Unlike cloud-dependent ADAS applications that suffer from cellular latency and dead zones, VISION runs its entire perception and warning stack inside local volatile device memory: **CameraX** capture, **YOLOv11n** inference via **ONNX Runtime**, **Bayesian HSV + edge verification**, **Google ML Kit** zero-shot OCR for speed-limit signs, **2-of-3 frame temporal consensus**, and preloaded bilingual **SoundPool** voice alerts.
@@ -24,31 +32,29 @@ On a strictly held-out, unaugmented test split of **884 Arabic road images (`1,2
 
 ---
 
-## 2. Live Road Validation & Application Screenshots
+## 2. Real-World Road Validation & Application Interface Suite
 
 ### Real-World In-Vehicle Road Trials (Arabic & English HUD)
 <p align="center">
   <img src="screenshots/road_trials_validation.png" alt="Real-World In-Vehicle Road Validation" width="95%"/>
 </p>
 
-### Jetpack Compose Material 3 Interface Suite
+### Bilingual Jetpack Compose Material 3 Interface Suite (AR / EN)
 <p align="center">
-  <img src="screenshots/ui_auth_dashboard.png" alt="Authentication Gate and Driving Dashboard" width="90%"/>
+  <img src="screenshots/panel_01_auth_dashboard_settings.png" alt="Bilingual Auth Gate, Dashboard, and 20-Class Settings" width="95%"/>
 </p>
 
 <details>
-<summary><b>View Settings, Trip History, Safety Analytics & Admin Console Screenshots</b></summary>
+<summary><b>View Trip History, Safety Analytics (18 Trips / 102 Detections), Admin Calibration & Technical Reports</b></summary>
 
 <p align="center">
-  <img src="screenshots/ui_settings_history_analytics.png" alt="Settings, History, and Analytics Screens" width="95%"/>
+  <img src="screenshots/panel_02_history_analytics_admin.png" alt="Settings, Trip History GPS, Safety Analytics, and Admin Console" width="95%"/>
 </p>
 <p align="center">
-  <img src="screenshots/ui_admin_console.png" alt="Administrator Calibration and Export Console" width="90%"/>
+  <img src="screenshots/panel_03_telemetry_export_report.png" alt="Calibration Matrix, 20-Class Telemetry Counters, CSV/TXT Export, and Report Preview" width="95%"/>
 </p>
 
 </details>
-
-> **Live Demo Video:** A 60–90 second unedited smartphone road-test recording demonstrating real-time offline detection and bilingual Arabic/English voice prompts will be linked here in an upcoming update.
 
 ---
 
