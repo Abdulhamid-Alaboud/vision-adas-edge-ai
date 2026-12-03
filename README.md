@@ -18,7 +18,7 @@
 
 ## Live Road Demo (Offline Edge AI — Arabic & English)
 
-https://github.com/user-attachments/assets/e79ced0d-ccd1-4f22-b6e0-d1a327b0f39c
+https://github.com/user-attachments/assets/d9e748c6-c365-4178-9c52-b3926857bdef
 
 > **Cross-Device Hardware Latency Note:** This road demo was recorded on a mid-range **vivo V27 5G** (`MediaTek Dimensity 7200`, Android 15) while running concurrent `2400×1080` H.264 screen recording, which adds CPU contention and thermal throttling (`~300–450 ms` end-to-end HUD latency). On a modern flagship handset (**Samsung Galaxy S23 Ultra — Snapdragon 8 Gen 2**), the identical offline end-to-end pipeline runs at **`~95 ms`** (within the `< 150 ms` real-time ADAS safety budget), while raw FP32 ONNX inference benchmarks at **`34.58 ms`** on Colab x86 CPU.
 
