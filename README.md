@@ -20,7 +20,7 @@
 
 https://github.com/user-attachments/assets/d9e748c6-c365-4178-9c52-b3926857bdef
 
-> **Cross-Device Hardware Latency Note:** This road demo was recorded on a mid-range **vivo V27 5G** (`MediaTek Dimensity 7200`, Android 15) while running concurrent `2400×1080` H.264 screen recording, which adds CPU contention and thermal throttling (`~300–450 ms` end-to-end HUD latency). On a modern flagship handset (**Samsung Galaxy S23 Ultra — Snapdragon 8 Gen 2**), the identical offline end-to-end pipeline runs at **`~95 ms`** (within the `< 150 ms` real-time ADAS safety budget), while raw FP32 ONNX inference benchmarks at **`34.58 ms`** on Colab x86 CPU.
+> **Cross-Device Hardware Latency Note:** This road demo was recorded on a mid-range **vivo V27 5G** (`MediaTek Dimensity 7200`, Android 15) while running concurrent `2400×1080` H.264 screen recording, which adds CPU contention and thermal throttling (`~300–450 ms` end-to-end HUD latency). On a modern flagship handset (**Samsung Galaxy S23 Ultra — Snapdragon 8 Gen 2**), the identical offline end-to-end pipeline runs at **`~95 ms`** (within the `< 150 ms` real-time ADAS safety budget).
 
 ---
 
@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/d9e748c6-c365-4178-9c52-b3926857bdef
 
 **VISION** is a real-time, privacy-preserving, **offline-first Edge AI driving agent** built for Android devices. Unlike cloud-dependent ADAS applications that suffer from cellular latency and dead zones, VISION runs its entire perception and warning stack inside local volatile device memory: **CameraX** capture, **YOLOv11n** inference via **ONNX Runtime**, **Bayesian HSV + edge verification**, **Google ML Kit** zero-shot OCR for speed-limit signs, **2-of-3 frame temporal consensus**, and preloaded bilingual **SoundPool** voice alerts.
 
-On a strictly held-out, unaugmented test split of **884 Arabic road images (`1,278` instances)**, the deployed `YOLOv11n-ADAS-v2` (FP32 ONNX, `10.12 MiB`) achieves **95.82% mAP@50**, **83.95% mAP@50-95**, **97.17% Precision**, and **93.05% Recall** at **34.58 ms** mean CPU inference latency (~28.9 FPS)—**10.8× faster** than transformer-based `D-FINE-N`.
+On a strictly held-out, unaugmented test split of **884 Arabic road images (`1,278` instances)**, the deployed `YOLOv11n-ADAS-v2` (FP32 ONNX, `10.12 MiB`) achieves **95.82% mAP@50**, **83.95% mAP@50-95**, **97.17% Precision**, and **93.05% Recall** within the **< 150 ms** end-to-end real-time budget (**~95 ms** on Galaxy S23 Ultra; **10.8× faster** than transformer-based `D-FINE-N`).
 
 ---
 
@@ -96,7 +96,7 @@ All four candidate detectors were evaluated under identical Colab x86 CPU benchm
 
 | Model | Params / GFLOPs | Export Format & Size | Val Precision | Val Recall | Val mAP@50 | Val mAP@50-95 | Mean CPU Latency | Verdict |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **YOLOv11n-ADAS-v2** | **2.59M / 6.5G** | **FP32 ONNX (`10.12 MiB`)** | **98.11%** | **94.22%** | **96.33%** | **85.62%** | **34.58 ms (~28.9 FPS)** | **Selected (10.8× vs. D-FINE-N)** |
+| **YOLOv11n-ADAS-v2** | **2.59M / 6.5G** | **FP32 ONNX (`10.12 MiB`)** | **98.11%** | **94.22%** | **96.33%** | **85.62%** | **< 150 ms (~95 ms mobile)** | **Selected (10.8× vs. D-FINE-N)** |
 | YOLO26n | 2.51M / 5.9G | INT8 TFLite (`2.76 MiB`) | 98.0% | 94.7% | 96.8% | 82.5% | 118.6 ms (~8.4 FPS) | Superseded (lower mAP@50-95 & 3.4× slower) |
 | D-FINE-N (DEIM) | 3.73M / 7.13G | FP32 ONNX (`14.54 MB`) | 89.6% | 87.6% | 97.0% | 86.4% | 373.82 ms (2.7 FPS) | Rejected (>150 ms budget; 6 GridSample ops) |
 | RT-DETRv2-S | 20.1M | ONNX / Ckpt | 100.0% | 98.1% | 96.7% | 86.2% | 681.45 ms (~1.5 FPS)* | Rejected (1,735 ms on mobile CPU) |
@@ -185,7 +185,7 @@ All four candidate detectors were evaluated under identical Colab x86 CPU benchm
 Transparent engineering documentation of current system boundaries:
 - **Challenging Lighting & Weather:** Detection recall drops on low-contrast night `speed_bump` surfaces (`76.34%` mAP@50 on unseen test) and distant small `pedestrian` targets (`83.64%`), as well as under heavy dust, rain, or direct sun glare.
 - **Occasional Sign Misclassification:** Visually similar circular regulatory signs or partially occluded digits can occasionally trigger OCR/classification drift despite Bayesian and `2-of-3` temporal filtering.
-- **Hardware Variance:** CPU latency benchmarks (`34.58 ms` mean on Colab x86 CPU) vary across Android SoCs depending on thermal throttling and mobile ARM core configurations.
+- **Hardware Variance:** End-to-end mobile latency (`< 150 ms` budget; `~95 ms` on Galaxy S23 Ultra) varies across Android SoCs depending on thermal throttling and mobile ARM core configurations.
 - **Non-Certified Prototype:** Not validated against ISO 26262 or automotive functional safety standards; intended strictly for research, demonstration, and edge-AI benchmarking.
 
 ---
